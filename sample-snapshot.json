@@ -1,0 +1,6 @@
+{
+  "firewall_enabled": true,
+  "automatic_updates": true,
+  "disk_encryption": false,
+  "screen_lock_minutes": 15
+}
