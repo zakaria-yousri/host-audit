@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compare an authorized workstation settings snapshot to a JSON baseline."""
+
 from __future__ import annotations
 
 import argparse
@@ -25,15 +26,25 @@ def validate_baseline(baseline: dict) -> None:
     if not isinstance(checks, dict) or not checks:
         raise ValueError("baseline checks must be a non-empty object")
     for key, rule in checks.items():
-        if not isinstance(rule, dict) or not isinstance(rule.get("type"), str) or rule["type"] not in {"boolean", "max_integer"}:
+        if (
+            not isinstance(rule, dict)
+            or not isinstance(rule.get("type"), str)
+            or rule["type"] not in {"boolean", "max_integer"}
+        ):
             raise ValueError(f"invalid rule for {key!r}")
-        if not isinstance(rule.get("recommendation"), str) or not isinstance(rule.get("severity"), str):
+        if not isinstance(rule.get("recommendation"), str) or not isinstance(
+            rule.get("severity"), str
+        ):
             raise ValueError(f"rule {key!r} must include severity and recommendation")
         expected = rule.get("expected")
         if rule["type"] == "boolean" and not isinstance(expected, bool):
             raise ValueError(f"boolean rule {key!r} needs a boolean expected value")
-        if rule["type"] == "max_integer" and (not isinstance(expected, int) or isinstance(expected, bool)):
-            raise ValueError(f"max_integer rule {key!r} needs an integer expected value")
+        if rule["type"] == "max_integer" and (
+            not isinstance(expected, int) or isinstance(expected, bool)
+        ):
+            raise ValueError(
+                f"max_integer rule {key!r} needs an integer expected value"
+            )
 
 
 def audit(snapshot: dict, baseline: dict) -> dict:
@@ -54,11 +65,17 @@ def audit(snapshot: dict, baseline: dict) -> dict:
             finding.update(status="unknown", reason="setting_missing")
         elif rule["type"] == "boolean":
             if not isinstance(actual, bool):
-                finding.update(status="review", actual=actual, reason="wrong_value_type")
+                finding.update(
+                    status="review", actual=actual, reason="wrong_value_type"
+                )
             else:
-                finding.update(status="pass" if actual is expected else "review", actual=actual)
+                finding.update(
+                    status="pass" if actual is expected else "review", actual=actual
+                )
         elif isinstance(actual, int) and not isinstance(actual, bool):
-            finding.update(status="pass" if actual <= expected else "review", actual=actual)
+            finding.update(
+                status="pass" if actual <= expected else "review", actual=actual
+            )
         else:
             finding.update(status="review", actual=actual, reason="expected_integer")
 
@@ -66,13 +83,16 @@ def audit(snapshot: dict, baseline: dict) -> dict:
             finding.pop("recommendation")
         findings.append(finding)
 
-    summary = {state: sum(item["status"] == state for item in findings)
-               for state in ("pass", "review", "unknown")}
+    summary = {
+        state: sum(item["status"] == state for item in findings)
+        for state in ("pass", "review", "unknown")
+    }
     return {
         "baseline_profile": baseline.get("profile", "custom"),
         "device_label": snapshot.get("device_label"),
         "collected_at": snapshot.get("collected_at"),
-        "compliant_with_demo_baseline": summary["review"] == 0 and summary["unknown"] == 0,
+        "compliant_with_demo_baseline": summary["review"] == 0
+        and summary["unknown"] == 0,
         "summary": summary,
         "findings": findings,
     }
@@ -80,10 +100,18 @@ def audit(snapshot: dict, baseline: dict) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("snapshot", type=Path, help="JSON snapshot file; no live settings are read")
-    parser.add_argument("--baseline", type=Path, default=Path(__file__).with_name("baseline.json"),
-                        help="policy JSON file (default: baseline.json beside this script)")
-    parser.add_argument("--output", type=Path, help="write report JSON to a file instead of stdout")
+    parser.add_argument(
+        "snapshot", type=Path, help="JSON snapshot file; no live settings are read"
+    )
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        default=Path(__file__).with_name("baseline.json"),
+        help="policy JSON file (default: baseline.json beside this script)",
+    )
+    parser.add_argument(
+        "--output", type=Path, help="write report JSON to a file instead of stdout"
+    )
     args = parser.parse_args()
     try:
         snapshot = load_object(args.snapshot, "snapshot")
