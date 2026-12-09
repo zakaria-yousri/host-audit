@@ -63,6 +63,19 @@ The checker reads the snapshot and baseline paths supplied to it. Use `--output`
 
 The included snapshot passes the demo firewall and automatic-update checks. Disk encryption and the 15-minute lock timeout are marked `review` against the example policy; this is a policy mismatch in synthetic input, not a statement about a real computer.
 
+```text
+Summary: pass=2  review=2  unknown=0
+REVIEW  disk_encryption       expected=true  actual=false
+REVIEW  screen_lock_minutes   max=10         actual=15
+```
+
+### Assessment walkthrough
+
+- **Observation:** the supplied snapshot has disk encryption disabled and a 15-minute lock timeout; the demo baseline expects encryption and a maximum of ten minutes.
+- **Evidence:** the report records the expected and actual values, severity, and recommendation for each finding. Re-run the command above to regenerate it.
+- **Inference:** these two supplied values fail this particular demonstration policy and should be verified with the authorized owner.
+- **Limit:** the tool reads a JSON snapshot, not the live workstation. The result does not prove the host’s actual state, exploitation risk, or compliance with another policy.
+
 ![Illustrative Host Audit findings](docs/report-preview.svg)
 
 See the complete [sample report](sample-report.json), [demo baseline](baseline.json), and [snapshot/report format guide](docs/data-format.md).
