@@ -1,6 +1,11 @@
 {
-  "firewall_enabled": true,
-  "automatic_updates": true,
-  "disk_encryption": false,
-  "screen_lock_minutes": 15
+  "schema_version": 1,
+  "device_label": "demo-workstation-01",
+  "collected_at": "2026-11-01T09:00:00Z",
+  "settings": {
+    "firewall_enabled": true,
+    "automatic_updates": true,
+    "disk_encryption": false,
+    "screen_lock_minutes": 15
+  }
 }

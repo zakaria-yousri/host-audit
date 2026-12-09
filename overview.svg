@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
-<title id="title">Host Audit baseline review</title><desc id="desc">Four demo settings compared with an explicit baseline; results are two pass and two review.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11191f"/><stop offset="1" stop-color="#1a2630"/></linearGradient></defs><rect width="1200" height="560" rx="30" fill="url(#bg)"/><text x="64" y="74" fill="#80c9ff" font-family="monospace" font-size="18" letter-spacing="3">HOST AUDIT / OFFLINE BASELINE</text><text x="64" y="130" fill="#f1f7f4" font-family="Arial,sans-serif" font-size="36" font-weight="700">Review a snapshot. Never change the device.</text>
-<rect x="64" y="174" width="1072" height="310" rx="18" fill="#0d1419" stroke="#30404a"/><g font-family="Arial,sans-serif" font-size="20"><text x="100" y="224" fill="#93a8b0">SETTING</text><text x="630" y="224" fill="#93a8b0">SAMPLE</text><text x="900" y="224" fill="#93a8b0">RESULT</text>
-<text x="100" y="280" fill="#eaf1ee">Firewall</text><text x="630" y="280" fill="#c8d3d0">Enabled</text><text x="900" y="280" fill="#78e4bb">✓ PASS</text>
-<text x="100" y="332" fill="#eaf1ee">Automatic updates</text><text x="630" y="332" fill="#c8d3d0">Enabled</text><text x="900" y="332" fill="#78e4bb">✓ PASS</text>
-<text x="100" y="384" fill="#eaf1ee">Disk encryption</text><text x="630" y="384" fill="#c8d3d0">Disabled</text><text x="900" y="384" fill="#ffbd73">! REVIEW</text>
-<text x="100" y="436" fill="#eaf1ee">Screen lock timeout</text><text x="630" y="436" fill="#c8d3d0">15 minutes</text><text x="900" y="436" fill="#ffbd73">! REVIEW</text></g><text x="64" y="526" fill="#84959c" font-family="monospace" font-size="14">DEMO BASELINE · JSON INPUT · READ-ONLY</text></svg>
+<title id="title">Host Audit policy report</title><desc id="desc">A demo workstation snapshot is compared with four explicit policy rules.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11191f"/><stop offset="1" stop-color="#1a2630"/></linearGradient></defs>
+<rect width="1200" height="560" rx="30" fill="url(#bg)"/><text x="64" y="70" fill="#80c9ff" font-family="monospace" font-size="17" letter-spacing="3">HOST AUDIT / POLICY REVIEW</text><text x="64" y="122" fill="#f1f7f4" font-family="Arial,sans-serif" font-size="34" font-weight="700">A transparent baseline with actionable findings.</text>
+<rect x="64" y="160" width="1072" height="330" rx="17" fill="#0d1419" stroke="#30404a"/><text x="96" y="202" fill="#93a8b0" font-family="monospace" font-size="14">PROFILE: DEMO-WORKSTATION-V1</text><text x="832" y="202" fill="#ffbd73" font-family="monospace" font-size="14">2 PASS · 2 REVIEW · 0 UNKNOWN</text>
+<g font-family="Arial,sans-serif" font-size="18"><text x="96" y="252" fill="#eaf1ee">Firewall enabled</text><text x="590" y="252" fill="#c8d3d0">true</text><text x="884" y="252" fill="#78e4bb">PASS</text>
+<text x="96" y="302" fill="#eaf1ee">Automatic updates</text><text x="590" y="302" fill="#c8d3d0">true</text><text x="884" y="302" fill="#78e4bb">PASS</text>
+<text x="96" y="352" fill="#eaf1ee">Disk encryption</text><text x="590" y="352" fill="#c8d3d0">false</text><text x="884" y="352" fill="#ffbd73">REVIEW · HIGH</text>
+<text x="96" y="402" fill="#eaf1ee">Screen lock timeout</text><text x="590" y="402" fill="#c8d3d0">15 min · max 10</text><text x="884" y="402" fill="#ffbd73">REVIEW · MEDIUM</text></g>
+<rect x="96" y="432" width="1008" height="34" rx="7" fill="#17232a"/><text x="114" y="455" fill="#9fb1b7" font-family="monospace" font-size="13">Read-only JSON snapshot · recommendations included for review findings</text>
+</svg>

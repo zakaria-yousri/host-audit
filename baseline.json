@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "profile": "demo-workstation-v1",
+  "checks": {
+    "firewall_enabled": {
+      "type": "boolean",
+      "expected": true,
+      "severity": "high",
+      "recommendation": "Enable the host firewall using your approved device policy."
+    },
+    "automatic_updates": {
+      "type": "boolean",
+      "expected": true,
+      "severity": "high",
+      "recommendation": "Enable managed automatic security updates."
+    },
+    "disk_encryption": {
+      "type": "boolean",
+      "expected": true,
+      "severity": "high",
+      "recommendation": "Enable full-disk encryption and verify recovery-key escrow."
+    },
+    "screen_lock_minutes": {
+      "type": "max_integer",
+      "expected": 10,
+      "severity": "medium",
+      "recommendation": "Set the automatic screen-lock timeout to 10 minutes or less."
+    }
+  }
+}

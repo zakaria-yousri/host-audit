@@ -1,0 +1,43 @@
+{
+  "baseline_profile": "demo-workstation-v1",
+  "device_label": "demo-workstation-01",
+  "collected_at": "2026-11-01T09:00:00Z",
+  "compliant_with_demo_baseline": false,
+  "summary": {
+    "pass": 2,
+    "review": 2,
+    "unknown": 0
+  },
+  "findings": [
+    {
+      "setting": "firewall_enabled",
+      "severity": "high",
+      "expected": true,
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "setting": "automatic_updates",
+      "severity": "high",
+      "expected": true,
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "setting": "disk_encryption",
+      "severity": "high",
+      "expected": true,
+      "recommendation": "Enable full-disk encryption and verify recovery-key escrow.",
+      "actual": false,
+      "status": "review"
+    },
+    {
+      "setting": "screen_lock_minutes",
+      "severity": "medium",
+      "expected": 10,
+      "recommendation": "Set the automatic screen-lock timeout to 10 minutes or less.",
+      "actual": 15,
+      "status": "review"
+    }
+  ]
+}
