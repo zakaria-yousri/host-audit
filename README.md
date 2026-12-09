@@ -1,31 +1,83 @@
-# Host Audit
+# Host Audit 🛡️
 
-![Host Audit baseline review preview](overview.svg)
+**An offline, read-only policy checker that compares a workstation settings snapshot with a reviewable JSON baseline.**
 
-**Documentation:** [Architecture, policy format, and report guide](docs/README.md) · [Threat model](THREAT_MODEL.md)
+![Host Audit overview: supplied settings are evaluated against a demo baseline](overview.svg)
 
-**An offline policy checker for a workstation settings snapshot.** It reports pass, review, or unknown with severity and remediation guidance. The baseline is a separate JSON file so the rules are easy to review and customize.
+[Overview](#overview) · [Evaluation flow](#evaluation-flow) · [Project structure](#project-structure) · [Run the demo](#run-the-demo) · [Sample result](#sample-result) · [Safety and limits](#safety-and-limits)
 
-## What it shows
+---
 
-- Comparing firewall, automatic updates, disk encryption, and screen-lock settings.
-- Handling missing fields as unknown instead of treating them as secure.
-- Applying a maximum rule for screen-lock timeout, so a stricter value passes.
-- Producing a report with profile, device label, collection time, severity, and recommendations.
-- Keeping the audit read-only and independent of operating-system commands.
+## Overview
 
-## Run
+Host Audit evaluates a JSON snapshot that an operator supplies. A separate baseline defines the expected values, severity, and remediation guidance. Each finding is marked `pass`, `review`, or `unknown` so missing information is not mistaken for a secure setting.
 
-Requires Python 3.10+; no third-party packages.
+The project intentionally does not collect live operating-system settings, change configuration, or claim organizational compliance. It demonstrates how to keep policy data explicit and output explainable.
 
-```sh
+### What this project demonstrates
+
+- Separating security policy from the checker implementation.
+- Validating baseline schemas and JSON value types.
+- Distinguishing a failed check from a missing value.
+- Supporting a maximum integer rule where stricter values can pass.
+- Producing a report with severity and actionable recommendations.
+
+## Evaluation flow
+
+```mermaid
+flowchart LR
+  A[Operator snapshot] --> C[Validate JSON and types]
+  B[Reviewable baseline] --> C
+  C --> D[Evaluate each rule]
+  D --> E[Pass / Review / Unknown]
+  E --> F[JSON findings and recommendations]
+  F --> G[Human review]
+```
+
+The included example checks firewall, automatic updates, disk encryption, and screen-lock timeout. These are demonstration rules; replace them with a policy approved for the environment before adapting the project.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `audit.py` | CLI, schema checks, rule evaluation, and report generation |
+| `baseline.json` | Separate demonstration policy and rule metadata |
+| `sample-snapshot.json` | Fictional workstation settings input |
+| `sample-report.json` | Example findings and summary |
+| `overview.svg` | Project overview graphic |
+| `docs/` | Architecture, JSON formats, and report preview |
+| `THREAT_MODEL.md` | Scope, assumptions, and safe-use notes |
+
+## Run the demo
+
+Requires **Python 3.10 or newer**. There are no third-party dependencies.
+
+```bash
 python audit.py sample-snapshot.json
 python audit.py sample-snapshot.json --baseline baseline.json --output report.json
 ```
 
-The included policy is in [`baseline.json`](baseline.json), and [`sample-report.json`](sample-report.json) illustrates the report structure. A `review` means the supplied snapshot differs from this demo policy; it does not establish that the device is vulnerable or out of compliance with an organization's actual rules.
+The checker reads the snapshot and baseline paths supplied to it. Use `--output` to save a report to a chosen file.
 
-## Safe-use notes
+## Sample result
 
-The program processes only the JSON files you explicitly provide. It neither reads live device settings nor changes configuration. Read the [threat model](THREAT_MODEL.md) before adapting it. See [LICENSE](LICENSE).
+The included snapshot passes the demo firewall and automatic-update checks. Disk encryption and the 15-minute lock timeout are marked `review` against the example policy; this is a policy mismatch in synthetic input, not a statement about a real computer.
 
+![Illustrative Host Audit findings](docs/report-preview.svg)
+
+See the complete [sample report](sample-report.json), [demo baseline](baseline.json), and [snapshot/report format guide](docs/data-format.md).
+
+## Documentation
+
+- [Documentation index](docs/README.md)
+- [Architecture and rule behavior](docs/architecture.md)
+- [Snapshot and baseline formats](docs/data-format.md)
+- [Threat model](THREAT_MODEL.md)
+
+## Safety and limits
+
+This tool only reads the JSON files explicitly passed to it. It does not inspect or modify a live host. A `review` means “differs from this baseline”; it does not prove a vulnerability or non-compliance. Protect reports that contain real device details.
+
+## License
+
+[MIT](LICENSE)
